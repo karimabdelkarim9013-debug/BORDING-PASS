@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مصر للطيران | EgyptAir</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --sky1: #dff4ff;
+  --sky2: #a9dcf8;
+  --sky3: #75bce9;
+  --blue: #07538b;
+  --dark: #103b5b;
+  --gold: #bd985f;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  overflow-x: hidden;
+  background: var(--sky1);
+}
+
+section {
+  min-height: 100vh;
+  min-height: 100svh;
+  position: relative;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+/* =========================
+   FIRST SCENE
+========================= */
+
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 50% 38%,
+      rgba(255,255,255,.95) 0%,
+      rgba(255,255,255,.35) 35%,
+      transparent 68%),
+    linear-gradient(150deg,
+      #e7f7ff 0%,
+      #bce5fc 45%,
+      #8cc9ef 100%);
+  isolation: isolate;
+}
+
+/* Soft light */
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.35);
+  filter: blur(90px);
+  top: -350px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: -1;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 220px;
+  bottom: 0;
+  background: linear-gradient(
+    transparent,
+    rgba(255,255,255,.22)
+  );
+  pointer-events: none;
+}
+
+/* Ambient clouds */
+
+.cloud {
+  position: absolute;
+  width: 260px;
+  height: 75px;
+  border-radius: 100px;
+  background: rgba(255,255,255,.42);
+  filter: blur(3px);
+  opacity: .7;
+  z-index: -1;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloud::before {
+  width: 110px;
+  height: 110px;
+  top: -50px;
+  left: 35px;
+}
+
+.cloud::after {
+  width: 145px;
+  height: 145px;
+  top: -75px;
+  right: 30px;
+}
+
+.cloud1 {
+  top: 22%;
+  left: -300px;
+  animation: cloudMove 38s linear infinite;
+}
+
+.cloud2 {
+  top: 65%;
+  left: -350px;
+  transform: scale(.7);
+  animation: cloudMove 52s 8s linear infinite;
+}
+
+.cloud3 {
+  top: 45%;
+  right: -300px;
+  transform: scale(.6);
+  animation: cloudReverse 45s linear infinite;
+}
+
+@keyframes cloudMove {
+  from { left: -350px; }
+  to { left: 120%; }
+}
+
+@keyframes cloudReverse {
+  from { right: -350px; }
+  to { right: 120%; }
+}
+
+/* Heading */
+
+.hero-title {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  margin-bottom: 5px;
+  opacity: 0;
+  transform: translateY(35px);
+  animation: titleEnter 1.2s .3s forwards;
+}
+
+.hero-title .english {
+  display: block;
+  color: var(--blue);
+  font-size: clamp(11px, 1.2vw, 15px);
+  font-weight: 700;
+  letter-spacing: 8px;
+  direction: ltr;
+  margin-bottom: 12px;
+}
+
+.hero-title h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--dark);
+  letter-spacing: -2px;
+}
+
+.hero-title h1 span {
+  color: var(--blue);
+}
+
+.title-line {
+  width: 65px;
+  height: 2px;
+  margin: 17px auto 0;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  animation: lineEnter .8s 1.3s forwards;
+}
+
+/* Aircraft */
+
+.aircraft {
+  position: relative;
+  width: min(88%, 1100px);
+  z-index: 4;
+  margin-top: 10px;
+  opacity: 0;
+  transform: translateX(180px) translateY(40px) scale(.8);
+  animation: planeEnter 1.8s .75s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+.aircraft img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 30px rgba(30,83,119,.16));
+  animation: planeFloat 6s 2.7s ease-in-out infinite;
+}
+
+/* Light behind plane */
+
+.aircraft-glow {
+  position: absolute;
+  inset: 20% 10%;
+  background: rgba(255,255,255,.7);
+  filter: blur(70px);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+/* Scroll hint */
+
+.scroll-down {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 5;
+  color: #477b9d;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  opacity: 0;
+  animation: fadeIn 1s 2.2s forwards;
+}
+
+.scroll-icon {
+  width: 24px;
+  height: 38px;
+  border: 1px solid rgba(7,83,139,.5);
+  border-radius: 20px;
+  position: relative;
+}
+
+.scroll-icon::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 8px;
+  border-radius: 5px;
+  background: var(--blue);
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: scrollMove 1.5s infinite;
+}
+
+/* =========================
+   SECOND SCENE
+========================= */
+
+.ticket-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 70px 6%;
+  background:
+    radial-gradient(ellipse at 50% 45%,
+      rgba(255,255,255,.98),
+      rgba(255,255,255,.3) 55%,
+      transparent 80%),
+    linear-gradient(145deg,
+      #e7f7ff,
+      #c2e7fc 55%,
+      #a1d5f4);
+}
+
+/* Background decoration */
+
+.ticket-section::before {
+  content: "";
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  border: 1px solid rgba(7,83,139,.07);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%) scale(.7);
+  transition: transform 2s ease;
+}
+
+.ticket-section.active::before {
+  transform: translate(-50%,-50%) scale(1);
+}
+
+.ticket-section::after {
+  content: "";
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  border: 1px solid rgba(7,83,139,.06);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+}
+
+/* Ticket heading */
+
+.ticket-title {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-bottom: 55px;
+  opacity: 0;
+  transform: translateY(35px);
+  transition: 1s cubic-bezier(.16,1,.3,1);
+}
+
+.ticket-title.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ticket-title small {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+.ticket-title h2 {
+  color: var(--dark);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 500;
+  margin-top: 13px;
+}
+
+.ticket-title h2 span {
+  color: var(--blue);
+  font-style: italic;
+}
+
+/* Ticket image */
+
+.ticket-container {
+  position: relative;
+  z-index: 3;
+  width: min(100%, 1050px);
+  opacity: 0;
+  transform: perspective(1400px)
+    translateY(110px)
+    rotateX(15deg)
+    scale(.88);
+  filter: blur(12px);
+  transition:
+    opacity 1.3s ease,
+    transform 1.5s cubic-bezier(.16,1,.3,1),
+    filter 1.2s ease;
+}
+
+.ticket-container.show {
+  opacity: 1;
+  transform: perspective(1400px)
+    translateY(0)
+    rotateX(0)
+    scale(1);
+  filter: blur(0);
+}
+
+.ticket-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 35px 40px rgba(22,76,112,.22));
+  transition: transform .7s ease, filter .7s ease;
+}
+
+.ticket-container:hover img {
+  transform: translateY(-10px) scale(1.015);
+  filter: drop-shadow(0 45px 50px rgba(22,76,112,.26));
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes titleEnter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lineEnter {
+  to { transform: scaleX(1); }
+}
+
+@keyframes planeEnter {
+  0% {
+    opacity: 0;
+    transform: translateX(180px) translateY(40px) scale(.8);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0) scale(1);
+  }
+}
+
+@keyframes planeFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
+}
+
+@keyframes scrollMove {
+  0% {
+    opacity: 0;
+    transform: translate(-50%,0);
+  }
+  40% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(-50%,12px);
+  }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 700px) {
+  .hero-title {
+    margin-top: -35px;
+  }
+
+  .hero-title h1 {
+    font-size: clamp(39px, 10vw, 60px);
+  }
+
+  .hero-title .english {
+    font-size: 10px;
+    letter-spacing: 5px;
+  }
+
+  .aircraft {
+    width: 115%;
+    max-width: none;
+    margin-top: 25px;
+  }
+
+  .ticket-section {
+    padding: 50px 5%;
+  }
+
+  .ticket-title {
+    margin-bottom: 38px;
+  }
+
+  .ticket-container {
+    width: 100%;
+  }
+
+  .scroll-down {
+    bottom: 22px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCENE ONE -->
+
+<section class="hero">
+
+  <div class="cloud cloud1"></div>
+  <div class="cloud cloud2"></div>
+  <div class="cloud cloud3"></div>
+
+  <div class="hero-title">
+    <span class="english">WELCOME TO EGYPTAIR</span>
+    <h1>مصر <span>للطيران</span></h1>
+    <div class="title-line"></div>
+  </div>
+
+  <div class="aircraft">
+    <div class="aircraft-glow"></div>
+
+    <!-- CHANGE AIRCRAFT IMAGE HERE -->
+    <img src="1.png" alt="EgyptAir Aircraft">
+  </div>
+
+  <div class="scroll-down">
+    <span>SCROLL TO EXPLORE</span>
+    <div class="scroll-icon"></div>
+  </div>
+
+</section>
+
+<!-- SCENE TWO -->
+
+<section class="ticket-section" id="ticket">
+
+  <div class="ticket-title reveal">
+    <small>YOUR JOURNEY STARTS HERE</small>
+    <h2>Your Boarding <span>Pass</span></h2>
+  </div>
+
+  <div class="ticket-container reveal">
+
+    <!-- CHANGE TICKET IMAGE HERE -->
+    <img src="2.png" alt="EgyptAir Boarding Pass">
+
+  </div>
+
+</section>
+
+<script>
+
+/* Reveal ticket smoothly */
+
+const ticketSection = document.querySelector(".ticket-section");
+const revealItems = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      ticketSection.classList.add("active");
+    }
+  });
+}, {
+  threshold: 0.18
+});
+
+revealItems.forEach(item => observer.observe(item));
+
+</script>
+
+</body>
+</html>
