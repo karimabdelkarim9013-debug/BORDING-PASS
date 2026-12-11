@@ -1,23 +1,18 @@
 
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
-    <link rel="icon" type="image/png" href="L.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مصر للطيران | EgyptAir</title>
+<title>SKYWINGS | Your E-Ticket</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --sky1: #dff4ff;
-  --sky2: #a9dcf8;
-  --sky3: #75bce9;
-  --blue: #07538b;
-  --dark: #103b5b;
-  --gold: #bd985f;
+  --cyan: #00eaff;
+  --blue: #087cff;
+  --dark: #030711;
 }
 
 * {
@@ -27,478 +22,567 @@
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
+  min-height: 100%;
 }
 
 body {
-  font-family: 'Cairo', sans-serif;
-  overflow-x: hidden;
-  background: var(--sky1);
-}
-
-section {
   min-height: 100vh;
-  min-height: 100svh;
-  position: relative;
+  overflow-x: hidden;
+  background: var(--dark);
+  color: #f4fbff;
+  font-family: Inter, sans-serif;
+}
+
+body.modal-open {
   overflow: hidden;
-  scroll-snap-align: start;
 }
 
-/* =========================
-   FIRST SCENE
-========================= */
-
-.hero {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
   background:
-    radial-gradient(ellipse at 50% 38%,
-      rgba(255,255,255,.95) 0%,
-      rgba(255,255,255,.35) 35%,
-      transparent 68%),
-    linear-gradient(150deg,
-      #e7f7ff 0%,
-      #bce5fc 45%,
-      #8cc9ef 100%);
-  isolation: isolate;
+    radial-gradient(ellipse at 50% 70%, #063c65 0%, transparent 42%),
+    radial-gradient(ellipse at 80% 20%, #071b3b 0%, transparent 45%),
+    linear-gradient(145deg, #02050d, #061426 55%, #02040a);
 }
 
-/* Soft light */
+.grid {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(#00d9ff0b 1px, transparent 1px),
+    linear-gradient(90deg, #00d9ff0b 1px, transparent 1px);
+  background-size: 55px 55px;
+  transform: perspective(500px) rotateX(58deg) scale(1.8);
+  transform-origin: center bottom;
+  mask-image: linear-gradient(transparent, black 55%);
+}
 
-.hero::before {
-  content: "";
-  position: absolute;
-  width: 700px;
-  height: 700px;
-  border-radius: 50%;
-  background: rgba(255,255,255,.35);
-  filter: blur(90px);
-  top: -350px;
-  left: 50%;
-  transform: translateX(-50%);
+.stars {
+  position: fixed;
+  inset: 0;
   z-index: -1;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 220px;
-  bottom: 0;
-  background: linear-gradient(
-    transparent,
-    rgba(255,255,255,.22)
-  );
   pointer-events: none;
 }
 
-/* Ambient clouds */
-
-.cloud {
+.star {
   position: absolute;
-  width: 260px;
-  height: 75px;
-  border-radius: 100px;
-  background: rgba(255,255,255,.42);
-  filter: blur(3px);
-  opacity: .7;
-  z-index: -1;
-}
-
-.cloud::before,
-.cloud::after {
-  content: "";
-  position: absolute;
-  background: inherit;
-  border-radius: 50%;
-}
-
-.cloud::before {
-  width: 110px;
-  height: 110px;
-  top: -50px;
-  left: 35px;
-}
-
-.cloud::after {
-  width: 145px;
-  height: 145px;
-  top: -75px;
-  right: 30px;
-}
-
-.cloud1 {
-  top: 22%;
-  left: -300px;
-  animation: cloudMove 38s linear infinite;
-}
-
-.cloud2 {
-  top: 65%;
-  left: -350px;
-  transform: scale(.7);
-  animation: cloudMove 52s 8s linear infinite;
-}
-
-.cloud3 {
-  top: 45%;
-  right: -300px;
-  transform: scale(.6);
-  animation: cloudReverse 45s linear infinite;
-}
-
-@keyframes cloudMove {
-  from { left: -350px; }
-  to { left: 120%; }
-}
-
-@keyframes cloudReverse {
-  from { right: -350px; }
-  to { right: 120%; }
-}
-
-/* Heading */
-
-.hero-title {
-  position: relative;
-  z-index: 3;
-  text-align: center;
-  margin-bottom: 5px;
-  opacity: 0;
-  transform: translateY(35px);
-  animation: titleEnter 1.2s .3s forwards;
-}
-
-.hero-title .english {
-  display: block;
-  color: var(--blue);
-  font-size: clamp(11px, 1.2vw, 15px);
-  font-weight: 700;
-  letter-spacing: 8px;
-  direction: ltr;
-  margin-bottom: 12px;
-}
-
-.hero-title h1 {
-  font-size: clamp(42px, 6vw, 76px);
-  font-weight: 900;
-  line-height: 1.4;
-  color: var(--dark);
-  letter-spacing: -2px;
-}
-
-.hero-title h1 span {
-  color: var(--blue);
-}
-
-.title-line {
-  width: 65px;
+  width: 2px;
   height: 2px;
-  margin: 17px auto 0;
-  background: var(--gold);
-  transform: scaleX(0);
-  transform-origin: center;
-  animation: lineEnter .8s 1.3s forwards;
-}
-
-/* Aircraft */
-
-.aircraft {
-  position: relative;
-  width: min(88%, 1100px);
-  z-index: 4;
-  margin-top: 10px;
-  opacity: 0;
-  transform: translateX(180px) translateY(40px) scale(.8);
-  animation: planeEnter 1.8s .75s cubic-bezier(.16,1,.3,1) forwards;
-}
-
-.aircraft img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 28px 30px rgba(30,83,119,.16));
-  animation: planeFloat 6s 2.7s ease-in-out infinite;
-}
-
-/* Light behind plane */
-
-.aircraft-glow {
-  position: absolute;
-  inset: 20% 10%;
-  background: rgba(255,255,255,.7);
-  filter: blur(70px);
   border-radius: 50%;
-  z-index: -1;
+  background: white;
+  box-shadow: 0 0 8px var(--cyan);
+  animation: twinkle 3s infinite alternate;
 }
 
-/* Scroll hint */
+@keyframes twinkle {
+  from { opacity: .15; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.5); }
+}
 
-.scroll-down {
-  position: absolute;
-  bottom: 35px;
-  left: 50%;
-  transform: translateX(-50%);
+/* NAVIGATION */
+
+nav {
+  width: min(1200px, 92%);
+  margin: auto;
+  padding: 28px 0;
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  z-index: 5;
-  color: #477b9d;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  opacity: 0;
-  animation: fadeIn 1s 2.2s forwards;
-}
-
-.scroll-icon {
-  width: 24px;
-  height: 38px;
-  border: 1px solid rgba(7,83,139,.5);
-  border-radius: 20px;
-  position: relative;
-}
-
-.scroll-icon::after {
-  content: "";
-  position: absolute;
-  width: 3px;
-  height: 8px;
-  border-radius: 5px;
-  background: var(--blue);
-  top: 7px;
-  left: 50%;
-  transform: translateX(-50%);
-  animation: scrollMove 1.5s infinite;
-}
-
-/* =========================
-   SECOND SCENE
-========================= */
-
-.ticket-section {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  padding: 70px 6%;
-  background:
-    radial-gradient(ellipse at 50% 45%,
-      rgba(255,255,255,.98),
-      rgba(255,255,255,.3) 55%,
-      transparent 80%),
-    linear-gradient(145deg,
-      #e7f7ff,
-      #c2e7fc 55%,
-      #a1d5f4);
-}
-
-/* Background decoration */
-
-.ticket-section::before {
-  content: "";
-  position: absolute;
-  width: 800px;
-  height: 800px;
-  border: 1px solid rgba(7,83,139,.07);
-  border-radius: 50%;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%,-50%) scale(.7);
-  transition: transform 2s ease;
-}
-
-.ticket-section.active::before {
-  transform: translate(-50%,-50%) scale(1);
-}
-
-.ticket-section::after {
-  content: "";
-  position: absolute;
-  width: 550px;
-  height: 550px;
-  border: 1px solid rgba(7,83,139,.06);
-  border-radius: 50%;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%,-50%);
-}
-
-/* Ticket heading */
-
-.ticket-title {
   position: relative;
   z-index: 2;
-  text-align: center;
-  margin-bottom: 55px;
-  opacity: 0;
-  transform: translateY(35px);
-  transition: 1s cubic-bezier(.16,1,.3,1);
 }
 
-.ticket-title.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.ticket-title small {
-  color: var(--gold);
-  font-size: 10px;
+.logo {
+  font-family: Orbitron, sans-serif;
   font-weight: 800;
+  font-size: 23px;
+  letter-spacing: 4px;
+}
+
+.logo span {
+  color: var(--cyan);
+}
+
+.nav-status {
+  color: #9ab7c8;
+  font-size: 10px;
+  letter-spacing: 3px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background: #00ffb3;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #00ffb3;
+}
+
+/* HERO */
+
+.hero {
+  min-height: calc(100vh - 90px);
+  width: min(1200px, 92%);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  padding: 30px 0 80px;
+}
+
+.eyebrow {
+  font-family: Orbitron, sans-serif;
+  font-size: 10px;
   letter-spacing: 5px;
+  color: var(--cyan);
+  margin-bottom: 23px;
+  animation: fadeUp 1s both;
 }
 
-.ticket-title h2 {
-  color: var(--dark);
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(36px, 5vw, 60px);
-  font-weight: 500;
-  margin-top: 13px;
+h1 {
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(38px, 7vw, 82px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -3px;
+  text-shadow: 0 0 40px #00cfff38;
+  animation: fadeUp 1.2s both;
 }
 
-.ticket-title h2 span {
-  color: var(--blue);
-  font-style: italic;
+h1 span {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--cyan);
 }
 
-/* Ticket image */
+.subtitle {
+  color: #91a9bb;
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-top: 20px;
+  animation: fadeUp 1.4s both;
+}
+
+/* AIRCRAFT SCENE */
+
+.flight-scene {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  margin: 15px auto;
+  overflow: hidden;
+}
+
+.plane-image {
+  position: absolute;
+  width: clamp(300px, 58vw, 720px);
+  max-height: 250px;
+  object-fit: contain;
+  top: 50%;
+  left: 0;
+  opacity: 0;
+  filter: drop-shadow(0 15px 25px #008cff65);
+  transform: translate(-110%, -50%);
+  pointer-events: none;
+  will-change: left, transform, opacity;
+}
+
+.plane-image.fly {
+  animation: flyAcross 7s cubic-bezier(.35,.05,.55,1) forwards;
+}
+
+@keyframes flyAcross {
+  /* Enter from the left */
+  0% {
+    left: 0;
+    top: 50%;
+    opacity: 0;
+    transform: translate(-110%, -50%) rotate(0deg) scale(.68);
+  }
+
+  10% {
+    left: 0;
+    top: 50%;
+    opacity: 1;
+    transform: translate(-85%, -50%) rotate(0deg) scale(.78);
+  }
+
+  /* Fly straight horizontally until after the middle */
+  48% {
+    left: 52%;
+    top: 50%;
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(0deg) scale(.95);
+  }
+
+  /* Start pitching up and climbing */
+  68% {
+    left: 73%;
+    top: 36%;
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-12deg) scale(1);
+  }
+
+  /* Climb out through the upper-right side */
+  100% {
+    left: 115%;
+    top: -28%;
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-22deg) scale(.88);
+  }
+}
+
+/* COUNTDOWN */
+
+.countdown {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(42px, 8vw, 75px);
+  font-weight: 800;
+  color: var(--cyan);
+  text-shadow: 0 0 15px var(--cyan), 0 0 45px #087cff;
+  letter-spacing: 5px;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+
+.countdown.takeoff {
+  font-size: clamp(22px, 4vw, 35px);
+  letter-spacing: 4px;
+  white-space: nowrap;
+}
+
+.countdown.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.flight-light {
+  position: absolute;
+  width: 80%;
+  height: 2px;
+  top: 68%;
+  left: 10%;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  box-shadow: 0 0 25px var(--cyan);
+  opacity: .55;
+}
+
+.radar {
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border: 1px solid #00d9ff20;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.radar::before,
+.radar::after {
+  content: "";
+  position: absolute;
+  inset: 30px;
+  border: 1px solid #00d9ff15;
+  border-radius: 50%;
+}
+
+.radar::after {
+  inset: 70px;
+}
+
+.radar-line {
+  position: absolute;
+  width: 50%;
+  height: 1px;
+  left: 50%;
+  top: 50%;
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--cyan), transparent);
+  animation: radarSpin 5s linear infinite;
+}
+
+@keyframes radarSpin {
+  to { transform: rotate(360deg); }
+}
+
+.hud {
+  position: absolute;
+  color: #00eaff8a;
+  font-family: Orbitron, sans-serif;
+  font-size: 8px;
+  letter-spacing: 2px;
+  line-height: 1.8;
+  pointer-events: none;
+}
+
+.hud.left {
+  left: 3%;
+  top: 35%;
+}
+
+.hud.right {
+  right: 3%;
+  bottom: 25%;
+}
+
+/* BUTTON */
+
+.ticket-btn {
+  position: relative;
+  z-index: 5;
+  margin-top: 12px;
+  padding: 19px 40px;
+  border: 1px solid var(--cyan);
+  background: linear-gradient(100deg, #087cff, #00b9d8);
+  color: #00101c;
+  font-family: Orbitron, sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 0 0 25px #00cfff45;
+  transition: .3s;
+  animation: fadeUp 1.8s both;
+}
+
+.ticket-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 40px #00dfff95;
+}
+
+.hint {
+  margin-top: 17px;
+  color: #688397;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* FOOTER */
+
+footer {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+  padding: 18px 0 25px;
+  border-top: 1px solid #ffffff12;
+  display: flex;
+  justify-content: space-between;
+  color: #526c7f;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* FULLSCREEN TICKET */
+
+.gallery {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: #02050cf5;
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+  padding: 12px;
+}
+
+.gallery.open {
+  display: flex;
+}
+
+.gallery-header {
+  position: absolute;
+  top: 12px;
+  left: 18px;
+  right: 18px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.gallery-title {
+  font-family: Orbitron, sans-serif;
+  color: var(--cyan);
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.close-btn {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #00dfff77;
+  background: #07182a;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.close-btn:hover {
+  background: #087cff;
+  box-shadow: 0 0 20px #00dfff77;
+}
 
 .ticket-container {
-  position: relative;
-  z-index: 3;
-  width: min(100%, 1050px);
-  opacity: 0;
-  transform: perspective(1400px)
-    translateY(110px)
-    rotateX(15deg)
-    scale(.88);
-  filter: blur(12px);
-  transition:
-    opacity 1.3s ease,
-    transform 1.5s cubic-bezier(.16,1,.3,1),
-    filter 1.2s ease;
-}
-
-.ticket-container.show {
-  opacity: 1;
-  transform: perspective(1400px)
-    translateY(0)
-    rotateX(0)
-    scale(1);
-  filter: blur(0);
-}
-
-.ticket-container img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  max-width: 1200px;
+  max-height: calc(100dvh - 85px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  margin-top: 35px;
+  background: linear-gradient(145deg, #0b1c30, #030811);
+  border: 1px solid #00dfff55;
+  border-radius: 12px;
+  box-shadow: 0 0 35px #007cff25;
+}
+
+.ticket-image {
   display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 35px 40px rgba(22,76,112,.22));
-  transition: transform .7s ease, filter .7s ease;
+  border-radius: 5px;
+  cursor: zoom-in;
 }
 
-.ticket-container:hover img {
-  transform: translateY(-10px) scale(1.015);
-  filter: drop-shadow(0 45px 50px rgba(22,76,112,.26));
+/* ZOOM */
+
+.zoom-view {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: #000e;
+  padding: 20px;
+  cursor: zoom-out;
 }
 
-/* =========================
-   ANIMATIONS
-========================= */
+.zoom-view.open {
+  display: flex;
+}
 
-@keyframes titleEnter {
+.zoom-view img {
+  max-width: 96vw;
+  max-height: 94dvh;
+  object-fit: contain;
+  border: 1px solid var(--cyan);
+  box-shadow: 0 0 40px #00dfff55;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-@keyframes lineEnter {
-  to { transform: scaleX(1); }
-}
+/* MOBILE */
 
-@keyframes planeEnter {
-  0% {
-    opacity: 0;
-    transform: translateX(180px) translateY(40px) scale(.8);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0) translateY(0) scale(1);
-  }
-}
-
-@keyframes planeFloat {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-13px); }
-}
-
-@keyframes scrollMove {
-  0% {
-    opacity: 0;
-    transform: translate(-50%,0);
-  }
-  40% { opacity: 1; }
-  100% {
-    opacity: 0;
-    transform: translate(-50%,12px);
-  }
-}
-
-@keyframes fadeIn {
-  to { opacity: 1; }
-}
-
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media(max-width: 700px) {
-  .hero-title {
-    margin-top: -35px;
+@media(max-width: 600px) {
+  nav {
+    padding: 22px 0;
   }
 
-  .hero-title h1 {
-    font-size: clamp(39px, 10vw, 60px);
+  .logo {
+    font-size: 18px;
   }
 
-  .hero-title .english {
+  .nav-status {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .hero {
+    padding-top: 35px;
+    padding-bottom: 50px;
+  }
+
+  .flight-scene {
+    height: 210px;
+  }
+
+  .plane-image {
+    max-height: 170px;
+  }
+
+  .hud {
+    font-size: 6px;
+  }
+
+  .ticket-btn {
+    padding: 17px 23px;
     font-size: 10px;
-    letter-spacing: 5px;
   }
 
-  .aircraft {
-    width: 115%;
-    max-width: none;
-    margin-top: 25px;
+  footer {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
   }
 
-  .ticket-section {
-    padding: 50px 5%;
+  .gallery {
+    padding: 8px;
   }
 
-  .ticket-title {
-    margin-bottom: 38px;
+  .gallery-header {
+    top: 8px;
+    left: 12px;
+    right: 12px;
+  }
+
+  .gallery-title {
+    font-size: 14px;
   }
 
   .ticket-container {
-    width: 100%;
-  }
-
-  .scroll-down {
-    bottom: 22px;
+    max-height: calc(100dvh - 75px);
+    padding: 5px;
+    margin-top: 38px;
   }
 }
 
+/* REDUCED MOTION */
+
 @media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
+  .star,
+  .radar-line {
+    animation: none;
+  }
+
+  .plane-image.fly {
+    animation: none;
+    opacity: 1;
+    left: 50%;
+    transform: translate(-50%, -50%);
   }
 }
 </style>
@@ -506,71 +590,196 @@ section {
 
 <body>
 
-<!-- SCENE ONE -->
+<div class="background"></div>
+<div class="grid"></div>
+<div class="stars" id="stars"></div>
 
-<section class="hero">
+<nav>
+  <div class="logo">SKY<span>WINGS</span></div>
 
-  <div class="cloud cloud1"></div>
-  <div class="cloud cloud2"></div>
-  <div class="cloud cloud3"></div>
+  <div class="nav-status">
+    <span class="status-dot"></span>
+    DIGITAL AIRLINE EXPERIENCE
+  </div>
+</nav>
 
-  <div class="hero-title">
-    <span class="english">WELCOME TO EGYPTAIR</span>
-    <h1>مصر <span>للطيران</span></h1>
-    <div class="title-line"></div>
+<main class="hero">
+
+  <div class="eyebrow">THE FUTURE OF TRAVEL</div>
+
+  <h1>
+    YOUR JOURNEY<br>
+    <span>STARTS HERE</span>
+  </h1>
+
+  <p class="subtitle">
+    YOUR DIGITAL BOARDING PASS IS READY
+  </p>
+
+  <div class="flight-scene">
+
+    <div class="radar">
+      <div class="radar-line"></div>
+    </div>
+
+    <div class="hud left">
+      FLIGHT SYSTEM<br>
+      ONLINE
+    </div>
+
+    <div class="hud right">
+      AIRCRAFT STATUS<br>
+      READY FOR TAKEOFF
+    </div>
+
+    <div class="flight-light"></div>
+
+    <div class="countdown" id="countdown">05</div>
+
+    <!-- Your airplane image -->
+    <img
+      src="1.png"
+      class="plane-image"
+      id="plane"
+      alt="Passenger airplane"
+    >
+
   </div>
 
-  <div class="aircraft">
-    <div class="aircraft-glow"></div>
+  <button class="ticket-btn" onclick="openGallery()">
+    VIEW MY E-TICKET &nbsp; →
+  </button>
 
-    <!-- CHANGE AIRCRAFT IMAGE HERE -->
-    <img src="1.png" alt="EgyptAir Aircraft">
+  <div class="hint">
+    YOUR TICKET. YOUR JOURNEY. YOUR WORLD.
   </div>
 
-  <div class="scroll-down">
-    <span>SCROLL TO EXPLORE</span>
-    <div class="scroll-icon"></div>
+</main>
+
+<footer>
+  <span>SKYWINGS INTERNATIONAL</span>
+  <span>DESIGNED FOR THE NEXT GENERATION</span>
+  <span>© 2026 SKYWINGS</span>
+</footer>
+
+<!-- ONE TICKET ONLY -->
+
+<section class="gallery" id="gallery">
+
+  <div class="gallery-header">
+    <div class="gallery-title">YOUR E-TICKET</div>
+    <button class="close-btn" onclick="closeGallery()" aria-label="Close ticket">×</button>
+  </div>
+
+  <div class="ticket-container">
+    <img
+      src="2.png"
+      class="ticket-image"
+      id="ticketImage"
+      alt="Your electronic flight ticket"
+      onclick="openZoom()"
+    >
   </div>
 
 </section>
 
-<!-- SCENE TWO -->
+<!-- FULLSCREEN ZOOM -->
 
-<section class="ticket-section" id="ticket">
-
-  <div class="ticket-title reveal">
-    <small>YOUR JOURNEY STARTS HERE</small>
-    <h2>Your Boarding <span>Pass</span></h2>
-  </div>
-
-  <div class="ticket-container reveal">
-
-    <!-- CHANGE TICKET IMAGE HERE -->
-    <img src="2.png" alt="EgyptAir Boarding Pass">
-
-  </div>
-
-</section>
+<div class="zoom-view" id="zoomView" onclick="closeZoom()">
+  <img src="2.png" alt="Ticket zoomed view">
+</div>
 
 <script>
 
-/* Reveal ticket smoothly */
+/* CREATE STARS */
 
-const ticketSection = document.querySelector(".ticket-section");
-const revealItems = document.querySelectorAll(".reveal");
+const stars = document.getElementById("stars");
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("show");
-      ticketSection.classList.add("active");
-    }
-  });
-}, {
-  threshold: 0.18
+for (let i = 0; i < 100; i++) {
+  const star = document.createElement("span");
+
+  star.className = "star";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.animationDelay = Math.random() * 3 + "s";
+  star.style.opacity = Math.random();
+
+  stars.appendChild(star);
+}
+
+/* COUNTDOWN THEN AIRCRAFT TAKEOFF */
+
+const countdownElement = document.getElementById("countdown");
+const plane = document.getElementById("plane");
+
+let seconds = 5;
+
+const countdownTimer = setInterval(() => {
+  seconds--;
+
+  if (seconds > 0) {
+    countdownElement.textContent = String(seconds).padStart(2, "0");
+  } else {
+    clearInterval(countdownTimer);
+
+    // First TAKE OFF
+    countdownElement.textContent = "TAKE OFF";
+    countdownElement.classList.add("takeoff");
+
+    // Repeat TAKE OFF, then start the aircraft animation
+    setTimeout(() => {
+      countdownElement.textContent = "TAKE OFF";
+
+      setTimeout(() => {
+        countdownElement.classList.add("hidden");
+        plane.classList.add("fly");
+      }, 900);
+
+    }, 900);
+  }
+}, 1000);
+
+/* OPEN TICKET IMMEDIATELY */
+
+function openGallery() {
+  document.getElementById("gallery").classList.add("open");
+  document.body.classList.add("modal-open");
+}
+
+/* CLOSE TICKET */
+
+function closeGallery() {
+  document.getElementById("gallery").classList.remove("open");
+  document.body.classList.remove("modal-open");
+  closeZoom();
+}
+
+/* ZOOM */
+
+function openZoom() {
+  document.getElementById("zoomView").classList.add("open");
+}
+
+function closeZoom() {
+  document.getElementById("zoomView").classList.remove("open");
+}
+
+/* KEYBOARD */
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") {
+    closeZoom();
+    closeGallery();
+  }
 });
 
-revealItems.forEach(item => observer.observe(item));
+/* CLICK OUTSIDE TICKET TO CLOSE ZOOM */
+
+document.getElementById("zoomView").addEventListener("click", function(e) {
+  if (e.target === this) {
+    closeZoom();
+  }
+});
 
 </script>
 
